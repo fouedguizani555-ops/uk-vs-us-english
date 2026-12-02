@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrE vs AmE — Bac Info Interactive Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            uk: {
+              DEFAULT: '#1d4ed8',
+              light: '#eff6ff',
+              dark: '#1e3a8a',
+            },
+            us: {
+              DEFAULT: '#dc2626',
+              light: '#fef2f2',
+              dark: '#991b1b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .ar-text {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    body.en-only .ar-text {
+      display: none !important;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .dark .tab-btn.active {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Presentation Controls -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center -space-x-1">
+          <span class="w-8 h-8 rounded-full bg-blue-700 text-white text-xs font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-900">UK</span>
+          <span class="w-8 h-8 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-900">US</span>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">
+            British <span class="text-slate-400 font-normal">vs</span> American English
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Bac Info • English Project & Interactive Lab</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links + Mode Toggles -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <a href="#learn" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Learn <span class="ar-text text-xs text-slate-400 mr-1">(الدرس)</span>
+        </a>
+        <a href="#practice" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 hover:bg-indigo-100 transition">
+          Exercises <span class="ar-text text-xs mr-1">(الخدم)</span>
+        </a>
+
+        <!-- Bilingual / English-Only Presentation Toggle -->
+        <button id="langToggleBtn" onclick="toggleBilingualMode()" title="Toggle Arabic explanations"
+          class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span id="langBadge" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="langToggleLabel">EN + عربي</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark mode"
+          class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- Hero & Bac Info Context Section -->
+    <section class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span>🎓 Baccalauréat Informatique</span>
+            <span>•</span>
+            <span>Interactive Guide</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            One Language, <span class="text-blue-700 dark:text-blue-400">Two</span> <span class="text-red-600 dark:text-red-400">Worlds</span>.
+          </h2>
+
+          <blockquote class="border-l-4 border-indigo-500 pl-4 italic text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            “England and America are two countries divided by a common language.”
+            <footer class="not-italic text-xs font-semibold text-slate-500 mt-1">— George Bernard Shaw</footer>
+          </blockquote>
+
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+            English spread from Britain to North America in the 17th century. Over 400 years of separation—plus <strong>Noah Webster’s</strong> 1828 dictionary reforms—created distinct differences in <strong>vocabulary, spelling, grammar, and pronunciation</strong>.
+          </p>
+
+          <p class="ar-text text-sm text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/70 p-3.5 rounded-2xl leading-relaxed">
+            <strong>ملخص سريع للفهم:</strong> اللغة الإنجليزية انطلقت من بريطانيا لأمريكا في القرن 17. بمرور الوقت وبفضل تعديلات اللغوي الأمريكي <em>نوح وبستر</em> لتسهيل الكتابة، ظهرت فروقات واضحة في المفردات، الإملاء، القواعد، والنطق.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="#learn" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+              Explore Differences
+            </a>
+            <a href="#practice" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+              Start Exercises (الخدم)
+            </a>
+          </div>
+        </div>
+
+        <!-- Special Bac Info Coding Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-950 text-slate-100 p-5 border border-slate-800 shadow-lg space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">style.css / main.py</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                Why It Matters in Info
+              </span>
+            </div>
+
+            <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-200"><code><span class="text-slate-500">/* Programming uses American English! */</span>
+<span class="text-sky-400">.button</span> {
+  <span class="text-emerald-400">background-color</span>: <span class="text-amber-300">#1d4ed8</span>; <span class="text-slate-500">/* NOT colour */</span>
+  <span class="text-emerald-400">text-align</span>: <span class="text-amber-300">center</span>;        <span class="text-slate-500">/* NOT centre */</span>
+}
+
+<span class="text-purple-400">def</span> <span class="text-sky-300">initialize_system</span>():    <span class="text-slate-500"># NOT initialise</span>
+    <span class="text-purple-400">return</span> <span class="text-amber-300">"US Standard"</span></code></pre>
+
+            <p class="text-xs text-slate-400 leading-relaxed">
+              In Tunisian schools, we learn <span class="text-blue-400 font-semibold">British English</span> for essays, but in Computer Science, <span class="text-red-400 font-semibold">American English</span> is the universal standard.
+            </p>
+            <p class="ar-text text-xs text-amber-200/90 bg-slate-900 p-2.5 rounded-xl">
+              💡 <strong>نقطة مهمة لقسم الإعلامية:</strong> في الباك نقراو بالـ British، أما في البرمجة (HTML, CSS, Python) الكلمات المفتاحية ديما بالـ American وإلا يطلعلك Syntax Error!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1: INTERACTIVE LEARNING EXPLORER -->
+    <section id="learn" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Part 01 • Core Concepts</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+            Interactive Comparison Explorer
+          </h3>
+          <p class="ar-text text-sm text-slate-500 dark:text-slate-400 mt-1">
+            اضغط على كل قسم بش تفهم الفروقات وتسمع النطق الصحيح باللهجتين البريطانية والأمريكية
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2 bg-slate-200/70 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <button onclick="switchLearnTab('vocab')" id="tab-vocab" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            1. Vocabulary
+          </button>
+          <button onclick="switchLearnTab('spelling')" id="tab-spelling" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            2. Spelling
+          </button>
+          <button onclick="switchLearnTab('grammar')" id="tab-grammar" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            3. Grammar & Dates
+          </button>
+          <button onclick="switchLearnTab('pronunciation')" id="tab-pronunciation" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            4. Pronunciation
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: VOCABULARY -->
+      <div id="panel-vocab" class="learn-panel space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="flex flex-wrap gap-2" id="vocabCategoryFilters">
+            <button onclick="filterVocab('all')" class="vocab-filter-btn active-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-blue-600">All</button>
+            <button onclick="filterVocab('tech')" class="vocab-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tech & Daily</button>
+            <button onclick="filterVocab('school')" class="vocab-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">School</button>
+            <button onclick="filterVocab('transport')" class="vocab-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Transport</button>
+            <button onclick="filterVocab('food')" class="vocab-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Food</button>
+            <button onclick="filterVocab('home')" class="vocab-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Home</button>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            🔊 Click speaker icons to hear UK vs US pronunciation
+          </span>
+        </div>
+
+        <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: SPELLING -->
+      <div id="panel-spelling" class="learn-panel hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+          <h4 class="font-bold text-lg mb-1">Noah Webster’s Spelling Reforms</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
+            In the early 1800s, American lexicographer Noah Webster removed silent letters and simplified endings so American spelling matched pronunciation more closely.
+          </p>
+          <p class="ar-text text-sm text-slate-500 dark:text-slate-400">
+            قام اللغوي الأمريكي نوح وبستر بحذف الحروف الزائدة وتبسيط نهايات الكلمات لتصبح الكتابة أقرب للنطق.
+          </p>
+        </div>
+
+        <div id="spellingGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 3: GRAMMAR & DATES -->
+      <div id="panel-grammar" class="learn-panel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Grammar Card 1 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-lg">1. Present Perfect vs. Past Simple</h4>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Tenses</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            For recent actions with words like <em>just, already, yet</em>, British speakers prefer the <strong>Present Perfect</strong>, while Americans often use the <strong>Simple Past</strong>.
+          </p>
+          <p class="ar-text text-xs text-slate-500 dark:text-slate-400">
+            للأحداث التي وقعت للتو: البريطانيون يستعملون المضارع التام (have + past participle)، بينما الأمريكيون يكتفون بالماضي البسيط.
+          </p>
+          <div class="space-y-2.5 pt-1">
+            <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900">
+              <span class="text-xs font-bold text-blue-700 dark:text-blue-400 block mb-0.5">🇬🇧 British English</span>
+              <p class="text-sm font-medium">“I <span class="underline decoration-blue-500 font-bold">have just finished</span> my code.”</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900">
+              <span class="text-xs font-bold text-red-600 dark:text-red-400 block mb-0.5">🇺🇸 American English</span>
+              <p class="text-sm font-medium">“I <span class="underline decoration-red-500 font-bold">just finished</span> my code.”</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grammar Card 2 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-lg">2. Collective Nouns</h4>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Agreement</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Words like <em>team, government, company, staff</em> can take a <strong>plural verb</strong> in British English, whereas American English almost always treats them as <strong>singular</strong>.
+          </p>
+          <p class="ar-text text-xs text-slate-500 dark:text-slate-400">
+            أسماء المجموعات (مثل فريق أو شركة): في البريطانية تُعامل كجمع (are)، وفي الأمريكية تُعامل كمفرد (is).
+          </p>
+          <div class="space-y-2.5 pt-1">
+            <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900">
+              <span class="text-xs font-bold text-blue-700 dark:text-blue-400 block mb-0.5">🇬🇧 British English</span>
+              <p class="text-sm font-medium">“The development team <span class="underline decoration-blue-500 font-bold">are</span> working hard.”</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900">
+              <span class="text-xs font-bold text-red-600 dark:text-red-400 block mb-0.5">🇺🇸 American English</span>
+              <p class="text-sm font-medium">“The development team <span class="underline decoration-red-500 font-bold">is</span> working hard.”</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grammar Card 3 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-lg">3. Prepositions & Past Participles</h4>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Usage</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Small prepositions and past forms like <em>got / gotten</em> differ noticeably in everyday speech.
+          </p>
+          <p class="ar-text text-xs text-slate-500 dark:text-slate-400">
+            اختلافات بسيطة في حروف الجر وتصريف بعض الأفعال مثل get.
+          </p>
+          <div class="space-y-2.5 pt-1">
+            <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900">
+              <span class="text-xs font-bold text-blue-700 dark:text-blue-400 block mb-0.5">🇬🇧 British English</span>
+              <p class="text-sm font-medium">“<strong>at</strong> the weekend” • “Your English has <strong>got</strong> better.”</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900">
+              <span class="text-xs font-bold text-red-600 dark:text-red-400 block mb-0.5">🇺🇸 American English</span>
+              <p class="text-sm font-medium">“<strong>on</strong> the weekend” • “Your English has <strong>gotten</strong> better.”</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grammar Card 4 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-lg">4. Date Formats (Crucial in IT!)</h4>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">Data Trap</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Misreading dates causes huge bugs in databases and user interfaces. Britain follows Tunisia/Europe (Day first), while the US puts the Month first.
+          </p>
+          <p class="ar-text text-xs text-slate-500 dark:text-slate-400">
+            تنسيق التاريخ مهم برشا في البرمجة: بريطانيا تبدأ باليوم (مثل تونس)، وأمريكا تبدأ بالشهر.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900 text-center">
+              <span class="text-xs font-bold text-blue-700 dark:text-blue-400 block">🇬🇧 DD / MM / YYYY</span>
+              <p class="font-mono font-bold text-base mt-1">02/12/2026</p>
+              <span class="text-xs text-slate-500">2 December 2026</span>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900 text-center">
+              <span class="text-xs font-bold text-red-600 dark:text-red-400 block">🇺🇸 MM / DD / YYYY</span>
+              <p class="font-mono font-bold text-base mt-1">12/02/2026</p>
+              <span class="text-xs text-slate-500">December 2, 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PRONUNCIATION -->
+      <div id="panel-pronunciation" class="learn-panel hidden space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rhotic R -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-lg">1. Rhotic vs. Non-Rhotic “R”</h4>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">/r/ Sound</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <strong>American English is rhotic:</strong> speakers clearly pronounce the letter <strong>R</strong> at the end of syllables. <strong>British RP is non-rhotic:</strong> the final <strong>R</strong> is dropped unless followed by a vowel.
+            </p>
+            <p class="ar-text text-xs text-slate-500 dark:text-slate-400">
+              الأمريكيون ينطقون حرف الـ R بوضوح في آخر الكلمة (car, computer)، بينما البريطانيون لا ينطقونه في الآخر (تُنطق قريبة من cah).
+            </p>
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center space-y-2">
+                <p class="font-bold text-sm">Computer</p>
+                <div class="flex justify-center gap-1.5">
+                  <button onclick="speakWord('computer', 'en-GB')" class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:opacity-80">🇬🇧 Listen</button>
+                  <button onclick="speakWord('computer', 'en-US')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold hover:opacity-80">🇺🇸 Listen</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center space-y-2">
+                <p class="font-bold text-sm">Car</p>
+                <div class="flex justify-center gap-1.5">
+                  <button onclick="speakWord('car', 'en-GB')" class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:opacity-80">🇬🇧 Listen</button>
+                  <button onclick="speakWord('car', 'en-US')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold hover:opacity-80">🇺🇸 Listen</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center space-y-2">
+                <p class="font-bold text-sm">Server</p>
+                <div class="flex justify-center gap-1.5">
+                  <button onclick="speakWord('server', 'en-GB')" class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:opacity-80">🇬🇧 Listen</button>
+                  <button onclick="speakWord('server', 'en-US')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold hover:opacity-80">🇺🇸 Listen</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flapped T -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-lg">2. Crisp “T” vs. Flapped “T”</h4>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">/t/ vs /ɾ/</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              In British English, a <strong>T</strong> between vowels is pronounced crisply (<em>wa-ter</em>). In American English, it softens into a quick <strong>D</strong> sound (<em>wadder</em>).
+            </p>
+            <p class="ar-text text-xs text-slate-500 dark:text-slate-400">
+              حرف الـ T في وسط الكلمة بين حروف متحركة: البريطانيون ينطقونه T واضحة، والأمريكيون يخففونه ليصبح قريباً من حرف D.
+            </p>
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center space-y-2">
+                <p class="font-bold text-sm">Water</p>
+                <div class="flex justify-center gap-1.5">
+                  <button onclick="speakWord('water', 'en-GB')" class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:opacity-80">🇬🇧 Listen</button>
+                  <button onclick="speakWord('water', 'en-US')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold hover:opacity-80">🇺🇸 Listen</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center space-y-2">
+                <p class="font-bold text-sm">Better</p>
+                <div class="flex justify-center gap-1.5">
+                  <button onclick="speakWord('better', 'en-GB')" class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:opacity-80">🇬🇧 Listen</button>
+                  <button onclick="speakWord('better', 'en-US')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold hover:opacity-80">🇺🇸 Listen</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center space-y-2">
+                <p class="font-bold text-sm">Data</p>
+                <div class="flex justify-center gap-1.5">
+                  <button onclick="speakWord('data', 'en-GB')" class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:opacity-80">🇬🇧 Listen</button>
+                  <button onclick="speakWord('data', 'en-US')" class="px-2 py-1 rounded-lg bg-red-100 dark:bg-red-900/50 text-red-700 dark:text-red-300 text-xs font-semibold hover:opacity-80">🇺🇸 Listen</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: INTERACTIVE PRACTICE ZONE (الخدم) -->
+    <section id="practice" class="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Part 02 • Interactive Practice Lab</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+            Practice Exercises <span class="ar-text text-xl text-indigo-600 dark:text-indigo-400 mr-2">(الخدم والتطبيقات)</span>
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Test your understanding with 3 interactive challenges—great for practicing alone or playing live with your classmates!
+          </p>
+        </div>
+
+        <!-- Exercise Selector -->
+        <div class="flex flex-wrap gap-2 bg-slate-200/70 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <button onclick="switchExercise('quiz')" id="ex-btn-quiz" class="ex-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition">
+            Ex 1: UK or US Quiz
+          </button>
+          <button onclick="switchExercise('debugger')" id="ex-btn-debugger" class="ex-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            Ex 2: Code & Essay Fixer
+          </button>
+          <button onclick="switchExercise('matcher')" id="ex-btn-matcher" class="ex-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            Ex 3: Pair Matcher
+          </button>
+        </div>
+      </div>
+
+      <!-- EXERCISE 1: UK OR US QUIZ -->
+      <div id="ex-panel-quiz" class="ex-panel bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h4 class="font-bold text-lg">Exercise 1: Is it British (UK) or American (US)?</h4>
+            <p class="ar-text text-xs text-slate-500 dark:text-slate-400">اختر هل الكلمة أو الجملة تنتمي للإنجليزية البريطانية أو الأمريكية</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quizProgressText" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+              Question 1 / 10
+            </span>
+            <span id="quizScoreBadge" class="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Score: 0
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4">
+          <div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quizBody" class="py-8 text-center max-w-xl mx-auto space-y-6">
+          <span id="quizCategoryTag" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Vocabulary
+          </span>
+          <div id="quizPrompt" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            “Elevator”
+          </div>
+
+          <div id="quizOptions" class="grid grid-cols-2 gap-4 pt-2">
+            <button onclick="answerQuiz('UK')" class="p-4 rounded-2xl border-2 border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-bold text-blue-800 dark:text-blue-300 text-base sm:text-lg transition">
+              🇬🇧 British (UK)
+            </button>
+            <button onclick="answerQuiz('US')" class="p-4 rounded-2xl border-2 border-red-200 dark:border-red-900 bg-red-50/50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/50 font-bold text-red-700 dark:text-red-300 text-base sm:text-lg transition">
+              🇺🇸 American (US)
+            </button>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="quizFeedback" class="hidden p-4 rounded-2xl text-sm text-left space-y-1"></div>
+
+          <div id="quizNextWrap" class="hidden pt-2">
+            <button onclick="nextQuizQuestion()" class="px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-semibold text-sm hover:opacity-90 transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz End Screen -->
+        <div id="quizEndScreen" class="hidden py-8 text-center max-w-md mx-auto space-y-4">
+          <div class="text-4xl">🏆</div>
+          <h5 class="text-2xl font-extrabold">Quiz Completed!</h5>
+          <p id="quizFinalSummary" class="text-slate-600 dark:text-slate-300 text-base"></p>
+          <p class="ar-text text-sm text-slate-500 dark:text-slate-400">يعطيك الصحة! تنجم تعاود الكويز بأسئلة مخلطة من جديد.</p>
+          <button onclick="initQuiz()" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition">
+            Restart Quiz (Shuffle)
+          </button>
+        </div>
+      </div>
+
+      <!-- EXERCISE 2: CODE & ESSAY FIXER -->
+      <div id="ex-panel-debugger" class="ex-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h4 class="font-bold text-lg">Exercise 2: Bac Info Code & Essay Debugger</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Select the right word based on the context: <strong>Code needs American English</strong>, while <strong>UK Essays need British English</strong>.
+            </p>
+            <p class="ar-text text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              صلّح الكود والفقرة: البرمجة تطلب American English، والفقرة المدرسية تطلب British English.
+            </p>
+          </div>
+          <button onclick="checkDebuggerAnswers()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-sm">
+            Check Answers
+          </button>
+        </div>
+
+        <div id="debuggerChallenges" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div id="debuggerResultBanner" class="hidden p-4 rounded-2xl text-sm font-semibold text-center"></div>
+      </div>
+
+      <!-- EXERCISE 3: WORD PAIR MATCHER -->
+      <div id="ex-panel-matcher" class="ex-panel hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h4 class="font-bold text-lg">Exercise 3: Match the British & American Equivalents</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Click one <span class="text-blue-600 dark:text-blue-400 font-semibold">🇬🇧 British</span> word on the left, then click its <span class="text-red-600 dark:text-red-400 font-semibold">🇺🇸 American</span> twin on the right.
+            </p>
+            <p class="ar-text text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              اربط كل كلمة بريطانية على اليسار بمرادفها الأمريكي على اليمين.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="matchCounter" class="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+              Matched: 0 / 6
+            </span>
+            <button onclick="initMatcher()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              New Round
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-3xl mx-auto">
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 text-center pb-1">🇬🇧 British English</div>
+            <div id="matchLeftCol" class="space-y-2.5"></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 text-center pb-1">🇺🇸 American English</div>
+            <div id="matchRightCol" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div id="matcherSuccessBanner" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-center text-sm font-semibold">
+          🎉 Awesome! You matched all pairs! Click "New Round" to practice another set.
+        </div>
+      </div>
+    </section>
+
+    <!-- Golden Rule Footer Banner -->
+    <section class="rounded-3xl bg-gradient-to-r from-blue-900 via-slate-900 to-red-900 text-white p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="text-xs font-mono uppercase tracking-wider text-amber-300">Golden Rule for the Bac Exam</span>
+          <h4 class="text-xl font-extrabold">Consistency is Key!</h4>
+          <p class="text-sm text-slate-200 max-w-2xl">
+            Neither variety is “more correct.” Both are accepted in the Tunisian Baccalauréat exam—just avoid mixing British and American spellings inside the same essay.
+          </p>
+          <p class="ar-text text-xs text-amber-200 pt-1">
+            📌 نصيحة الباك: الزوز مقبولين في الامتحان، المهم ما تخلطش بيناتهم في نفس الفقرة (إذا بديت بـ colour كمل بالـ British).
+          </p>
+        </div>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm transition shrink-0">
+          ↑ Back to Top
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    Built for Baccalauréat Informatique • British vs. American English Interactive Project
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. DATA REPOSITORY
+    // ==========================================
+    const VOCAB_DATA = [
+      { category: 'tech', uk: 'Mobile phone', us: 'Cell phone', ar: 'هاتف محمول' },
+      { category: 'tech', uk: 'Torch', us: 'Flashlight', ar: 'مصباح يدوي' },
+      { category: 'tech', uk: 'Postbox / Postcode', us: 'Mailbox / Zip code', ar: 'صندوق بريد / الرمز البريدي' },
+      { category: 'school', uk: 'Secondary school', us: 'High school', ar: 'معهد ثانوي' },
+      { category: 'school', uk: 'Marks', us: 'Grades', ar: 'أعداد / درجات' },
+      { category: 'school', uk: 'Timetable', us: 'Schedule', ar: 'جدول أوقات' },
+      { category: 'school', uk: 'Rubber', us: 'Eraser', ar: 'ممحاة' },
+      { category: 'transport', uk: 'Underground / Tube', us: 'Subway', ar: 'مترو الأنفاق' },
+      { category: 'transport', uk: 'Petrol', us: 'Gas / Gasoline', ar: 'بنزين / وقود' },
+      { category: 'transport', uk: 'Lorry', us: 'Truck', ar: 'شاحنة' },
+      { category: 'transport', uk: 'Pavement', us: 'Sidewalk', ar: 'رصيف المشاة' },
+      { category: 'food', uk: 'Chips', us: 'French fries', ar: 'بطاطا مقلية' },
+      { category: 'food', uk: 'Biscuits', us: 'Cookies', ar: 'بسكويت' },
+      { category: 'food', uk: 'Sweets', us: 'Candy', ar: 'حلويات' },
+      { category: 'home', uk: 'Flat', us: 'Apartment', ar: 'شقة' },
+      { category: 'home', uk: 'Lift', us: 'Elevator', ar: 'مصعد' },
+      { category: 'home', uk: 'Rubbish bin', us: 'Trash can', ar: 'سلة مهملات' },
+      { category: 'home', uk: 'Holiday', us: 'Vacation', ar: 'عطلة' }
+    ];
+
+    const SPELLING_RULES = [
+      {
+        rule: '-our vs. -or',
+        desc: 'British words ending in -our drop the "u" in American English.',
+        ar: 'الكلمات التي تنتهي بـ our في البريطانية تحذف حرف u في الأمريكية.',
+        examples: [
+          { uk: 'colour', us: 'color', codeNote: 'CSS: color: red;' },
+          { uk: 'favourite', us: 'favorite', codeNote: null },
+          { uk: 'behaviour', us: 'behavior', codeNote: null }
+        ]
+      },
+      {
+        rule: '-re vs. -er',
+        desc: 'French-derived -re endings in Britain are flipped to -er in the US.',
+        ar: 'النهاية re في البريطانية تصبح er في الأمريكية.',
+        examples: [
+          { uk: 'centre', us: 'center', codeNote: 'CSS: text-align: center;' },
+          { uk: 'theatre', us: 'theater', codeNote: null },
+          { uk: 'metre', us: 'meter', codeNote: null }
+        ]
+      },
+      {
+        rule: '-ise vs. -ize',
+        desc: 'British English commonly uses -ise, whereas American English strictly prefers -ize.',
+        ar: 'البريطانية تستعمل غالباً ise والأمريكية تستعمل ize.',
+        examples: [
+          { uk: 'initialise', us: 'initialize', codeNote: 'Code: initialize()' },
+          { uk: 'organise', us: 'organize', codeNote: null },
+          { uk: 'realise', us: 'realize', codeNote: null }
+        ]
+      },
+      {
+        rule: '-ogue vs. -og & Doubled L',
+        desc: 'American English drops -ue in -ogue words and uses a single "l" before -ed/-ing.',
+        ar: 'الأمريكية تحذف ue في آخر الكلمة وتستعمل حرف L واحد قبل ed/ing.',
+        examples: [
+          { uk: 'dialogue / catalogue', us: 'dialog / catalog', codeNote: 'HTML: <dialog>' },
+          { uk: 'travelled / cancelled', us: 'traveled / canceled', codeNote: null },
+          { uk: 'programme (TV/Event)', us: 'program (always)', codeNote: 'Computer program = US' }
+        ]
+      }
+    ];
+
+    const QUIZ_BANK = [
+      { prompt: '“I need to put petrol in the car.”', category: 'Vocabulary', answer: 'UK', explanation: '“Petrol” is British English; Americans say “gas” or “gasoline”.' },
+      { prompt: '“Take the elevator to the 4th floor.”', category: 'Vocabulary', answer: 'US', explanation: '“Elevator” is American English; British speakers call it a “lift”.' },
+      { prompt: '“background-color: #2563eb;”', category: 'Spelling / Coding', answer: 'US', explanation: '“Color” (without u) is American spelling, which is mandatory in CSS/HTML.' },
+      { prompt: '“She has just arrived at the station.”', category: 'Grammar', answer: 'UK', explanation: 'British English strongly favors the Present Perfect (“has just arrived”) for recent actions.' },
+      { prompt: '“What’s your class schedule this semester?”', category: 'Vocabulary', answer: 'US', explanation: '“Schedule” (for school classes) is American; British students call it a “timetable”.' },
+      { prompt: '“The football team are celebrating their win.”', category: 'Grammar', answer: 'UK', explanation: 'Using a plural verb (“team are”) with a collective noun is standard British grammar.' },
+      { prompt: '“Date: 12/25/2026 (Christmas Day)”', category: 'Date Format', answer: 'US', explanation: 'MM/DD/YYYY (Month first) is the American date format.' },
+      { prompt: '“Let’s meet at the city centre.”', category: 'Spelling', answer: 'UK', explanation: '“-re” endings like “centre” are British; Americans write “center”.' },
+      { prompt: '“Pass me the rubber, I made a mistake.”', category: 'Vocabulary', answer: 'UK', explanation: 'In UK schools, a “rubber” is an eraser. (Careful: it means something very different in the US!)' },
+      { prompt: '“We ordered a burger and French fries.”', category: 'Vocabulary', answer: 'US', explanation: '“French fries” is American; in the UK they are called “chips”.' },
+      { prompt: '“Are you free at the weekend?”', category: 'Grammar', answer: 'UK', explanation: '“At the weekend” is British; Americans say “on the weekend”.' },
+      { prompt: '“Please initialize the array before the loop.”', category: 'Spelling / Coding', answer: 'US', explanation: '“-ize” spelling (“initialize”) is standard American English used in programming.' }
+    ];
+
+    const DEBUGGER_ITEMS = [
+      {
+        id: 'dbg1',
+        contextTag: '💻 CSS Stylesheet (Requires US English)',
+        isCode: true,
+        before: '.hero-title {\n  text-align: ',
+        after: ';\n  color: #1d4ed8;\n}',
+        options: ['centre', 'center'],
+        correct: 'center',
+        hint: 'CSS properties only recognize American spelling!'
+      },
+      {
+        id: 'dbg2',
+        contextTag: '📝 Bac English Essay (Consistent UK English)',
+        isCode: false,
+        before: 'Technology plays a vital role in our ',
+        after: ' life and education.',
+        options: ['favourite', 'favorite'],
+        correct: 'favourite',
+        hint: 'Keep British -our spelling in your UK-style essay.'
+      },
+      {
+        id: 'dbg3',
+        contextTag: '🐍 Python Function (Requires US English)',
+        isCode: true,
+        before: 'def ',
+        after: '_database(config):\n    return True',
+        options: ['initialise', 'initialize'],
+        correct: 'initialize',
+        hint: 'Standard Python/software libraries use American -ize.'
+      },
+      {
+        id: 'dbg4',
+        contextTag: '📝 Bac English Essay (Consistent UK English)',
+        isCode: false,
+        before: 'In London, many students take the ',
+        after: ' to reach their secondary school.',
+        options: ['Underground', 'Subway'],
+        correct: 'Underground',
+        hint: 'London’s metro system is the Underground (or Tube).'
+      }
+    ];
+
+    // ==========================================
+    // 2. THEME & BILINGUAL CONTROLS
+    // ==========================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleBilingualMode() {
+      document.body.classList.toggle('en-only');
+      const isEnOnly = document.body.classList.contains('en-only');
+      const label = document.getElementById('langToggleLabel');
+      const badge = document.getElementById('langBadge');
+      if (isEnOnly) {
+        label.textContent = 'EN Only (Presentation)';
+        badge.classList.replace('bg-emerald-500', 'bg-blue-500');
+      } else {
+        label.textContent = 'EN + عربي';
+        badge.classList.replace('bg-blue-500', 'bg-emerald-500');
+      }
+    }
+
+    // ==========================================
+    // 3. WEB SPEECH API (UK vs US VOICE)
+    // ==========================================
+    function speakWord(text, langCode) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = langCode;
+      utterance.rate = 0.92;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchingVoice = voices.find(v => v.lang.replace('_', '-') === langCode) ||
+                            voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
+      if (matchingVoice) {
+        utterance.voice = matchingVoice;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Preload voices on browsers that load them asynchronously
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // ==========================================
+    // 4. LEARNING EXPLORER RENDERING
+    // ==========================================
+    function switchLearnTab(tabName) {
+      document.querySelectorAll('.learn-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-slate-700', 'dark:text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('active');
+      activeBtn.classList.remove('text-slate-700', 'dark:text-slate-300');
+    }
+
+    function filterVocab(category) {
+      document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-blue-600');
+        btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      });
+      event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      event.target.classList.add('bg-slate-900', 'text-white', 'dark:bg-blue-600');
+
+      renderVocabCards(category);
+    }
+
+    function renderVocabCards(filter = 'all') {
+      const grid = document.getElementById('vocabGrid');
+      const items = filter === 'all' ? VOCAB_DATA : VOCAB_DATA.filter(i => i.category === filter);
+
+      grid.innerHTML = items.map(item => `
+        <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+              ${item.category}
+            </span>
+            <span class="ar-text text-xs font-bold text-indigo-600 dark:text-indigo-400">${item.ar}</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/70">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-blue-700 dark:text-blue-400">🇬🇧 UK</span>
+                <button onclick="speakWord('${item.uk.replace(/'/g, "\\'")}', 'en-GB')" title="Listen UK" class="text-xs hover:scale-110 transition">🔊</button>
+              </div>
+              <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${item.uk}</p>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900/70">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-red-600 dark:text-red-400">🇺🇸 US</span>
+                <button onclick="speakWord('${item.us.replace(/'/g, "\\'")}', 'en-US')" title="Listen US" class="text-xs hover:scale-110 transition">🔊</button>
+              </div>
+              <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${item.us}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSpellingCards() {
+      const grid = document.getElementById('spellingGrid');
+      grid.innerHTML = SPELLING_RULES.map(rule => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h5 class="font-extrabold text-base text-indigo-600 dark:text-indigo-400 font-mono">${rule.rule}</h5>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">${rule.desc}</p>
+          <p class="ar-text text-xs text-slate-500 dark:text-slate-400">${rule.ar}</p>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800 pt-1">
+            ${rule.examples.map(ex => `
+              <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-semibold">🇬🇧 ${ex.uk}</span>
+                  <span class="text-slate-400">→</span>
+                  <span class="px-2 py-0.5 rounded bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 font-semibold">🇺🇸 ${ex.us}</span>
+                </div>
+                ${ex.codeNote ? `<code class="text-xs font-mono px-2 py-0.5 rounded bg-slate-900 text-emerald-400">${ex.codeNote}</code>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // 5. PRACTICE EXERCISES (الخدم)
+    // ==========================================
+    function switchExercise(exName) {
+      document.querySelectorAll('.ex-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`ex-panel-${exName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.ex-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('text-slate-700', 'dark:text-slate-300');
+      });
+      const active = document.getElementById(`ex-btn-${exName}`);
+      active.classList.add('bg-indigo-600', 'text-white');
+      active.classList.remove('text-slate-700', 'dark:text-slate-300');
+    }
+
+    // --- Exercise 1: Quiz ---
+    let quizQuestions = [];
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function shuffleArray(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function initQuiz() {
+      quizQuestions = shuffleArray(QUIZ_BANK).slice(0, 10);
+      currentQuizIdx = 0;
+      quizScore = 0;
+      document.getElementById('quizBody').classList.remove('hidden');
+      document.getElementById('quizEndScreen').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[currentQuizIdx];
+      document.getElementById('quizProgressText').textContent = `Question ${currentQuizIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
+      document.getElementById('quizProgressBar').style.width = `${((currentQuizIdx + 1) / quizQuestions.length) * 100}%`;
+
+      document.getElementById('quizCategoryTag').textContent = q.category;
+      document.getElementById('quizPrompt').textContent = q.prompt;
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('quizNextWrap').classList.add('hidden');
+    }
+
+    function answerQuiz(choice) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = quizQuestions[currentQuizIdx];
+      const isCorrect = choice === q.answer;
+      if (isCorrect) quizScore++;
+
+      document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900', 'dark:bg-emerald-950/50', 'dark:border-emerald-800', 'dark:text-emerald-200', 'dark:bg-rose-950/50', 'dark:border-rose-800', 'dark:text-rose-200');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border', 'border-emerald-200', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200');
+        fb.innerHTML = `<strong>✅ Correct!</strong> ${q.explanation}`;
+      } else {
+        fb.classList.add('bg-rose-50', 'dark:bg-rose-950/50', 'border', 'border-rose-200', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200');
+        fb.innerHTML = `<strong>❌ Not quite!</strong> That’s <strong>${q.answer}</strong>. ${q.explanation}`;
+      }
+
+      document.getElementById('quizNextWrap').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIdx++;
+      if (currentQuizIdx < quizQuestions.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quizBody').classList.add('hidden');
+        document.getElementById('quizEndScreen').classList.remove('hidden');
+        document.getElementById('quizFinalSummary').textContent = `You scored ${quizScore} out of ${quizQuestions.length}!`;
+      }
+    }
+
+    // --- Exercise 2: Code & Essay Debugger ---
+    function renderDebugger() {
+      const container = document.getElementById('debuggerChallenges');
+      container.innerHTML = DEBUGGER_ITEMS.map(item => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 ${item.isCode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 dark:bg-slate-800/60'}">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold ${item.isCode ? 'text-indigo-300' : 'text-indigo-600 dark:text-indigo-400'}">${item.contextTag}</span>
+            <span id="status-${item.id}" class="text-xs font-bold"></span>
+          </div>
+
+          <div class="${item.isCode ? 'font-mono text-xs sm:text-sm bg-slate-900 p-3.5 rounded-xl border border-slate-800' : 'text-sm sm:text-base p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'} leading-relaxed">
+            <span>${item.before.replace(/\n/g, '<br>')}</span><select id="select-${item.id}" class="mx-1 px-2.5 py-1 rounded-lg font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200 focus:outline-none">
+              <option value="">-- choose --</option>
+              ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+            </select><span>${item.after.replace(/\n/g, '<br>')}</span>
+          </div>
+
+          <p class="text-xs ${item.isCode ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}">💡 Hint: ${item.hint}</p>
+        </div>
+      `).join('');
+    }
+
+    function checkDebuggerAnswers() {
+      let correctCount = 0;
+      DEBUGGER_ITEMS.forEach(item => {
+        const val = document.getElementById(`select-${item.id}`).value;
+        const statusEl = document.getElementById(`status-${item.id}`);
+        if (val === item.correct) {
+          correctCount++;
+          statusEl.textContent = '✅ Correct';
+          statusEl.className = 'text-xs font-bold text-emerald-500';
+        } else {
+          statusEl.textContent = `❌ Expected: ${item.correct}`;
+          statusEl.className = 'text-xs font-bold text-rose-500';
+        }
+      });
+
+      const banner = document.getElementById('debuggerResultBanner');
+      banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-amber-50', 'text-amber-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-200', 'dark:bg-amber-950/60', 'dark:text-amber-200');
+      if (correctCount === DEBUGGER_ITEMS.length) {
+        banner.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-200');
+        banner.textContent = `🎉 Perfect! ${correctCount}/${DEBUGGER_ITEMS.length} — Ready for both the Bac exam and production code!`;
+      } else {
+        banner.classList.add('bg-amber-50', 'dark:bg-amber-950/60', 'text-amber-800', 'dark:text-amber-200');
+        banner.textContent = `You got ${correctCount}/${DEBUGGER_ITEMS.length} right. Check the hints above and try again!`;
+      }
+    }
+
+    // --- Exercise 3: Pair Matcher ---
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedPairs = 0;
+    let activePairs = [];
+
+    function initMatcher() {
+      selectedLeft = null;
+      selectedRight = null;
+      matchedPairs = 0;
+      document.getElementById('matcherSuccessBanner').classList.add('hidden');
+
+      activePairs = shuffleArray(VOCAB_DATA).slice(0, 6).map((item, idx) => ({
+        id: idx,
+        uk: item.uk,
+        us: item.us
+      }));
+
+      document.getElementById('matchCounter').textContent = `Matched: 0 / ${activePairs.length}`;
+
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+
+      const leftItems = shuffleArray(activePairs);
+      const rightItems = shuffleArray(activePairs);
+
+      leftCol.innerHTML = leftItems.map(p => `
+        <button id="m-left-${p.id}" onclick="selectMatch('left', ${p.id})"
+          class="w-full p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-blue-500 font-semibold text-sm text-center transition">
+          ${p.uk}
+        </button>
+      `).join('');
+
+      rightCol.innerHTML = rightItems.map(p => `
+        <button id="m-right-${p.id}" onclick="selectMatch('right', ${p.id})"
+          class="w-full p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-red-500 font-semibold text-sm text-center transition">
+          ${p.us}
+        </button>
+      `).join('');
+    }
+
+    function selectMatch(side, id) {
+      if (side === 'left') {
+        if (selectedLeft !== null) {
+          document.getElementById(`m-left-${selectedLeft}`)?.classList.remove('border-blue-600', 'bg-blue-50', 'dark:bg-blue-950');
+        }
+        selectedLeft = id;
+        document.getElementById(`m-left-${id}`).classList.add('border-blue-600', 'bg-blue-50', 'dark:bg-blue-950');
+      } else {
+        if (selectedRight !== null) {
+          document.getElementById(`m-right-${selectedRight}`)?.classList.remove('border-red-600', 'bg-red-50', 'dark:bg-red-950');
+        }
+        selectedRight = id;
+        document.getElementById(`m-right-${id}`).classList.add('border-red-600', 'bg-red-50', 'dark:bg-red-950');
+      }
+
+      if (selectedLeft !== null && selectedRight !== null) {
+        const lBtn = document.getElementById(`m-left-${selectedLeft}`);
+        const rBtn = document.getElementById(`m-right-${selectedRight}`);
+
+        if (selectedLeft === selectedRight) {
+          // Match!
+          [lBtn, rBtn].forEach(btn => {
+            btn.disabled = true;
+            btn.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-sm text-center opacity-80 cursor-default';
+          });
+          matchedPairs++;
+          document.getElementById('matchCounter').textContent = `Matched: ${matchedPairs} / ${activePairs.length}`;
+          if (matchedPairs === activePairs.length) {
+            document.getElementById('matcherSuccessBanner').classList.remove('hidden');
+          }
+        } else {
+          // Mismatch flash
+          [lBtn, rBtn].forEach(btn => btn.classList.add('border-rose-500'));
+          setTimeout(() => {
+            lBtn.classList.remove('border-blue-600', 'bg-blue-50', 'dark:bg-blue-950', 'border-rose-500');
+            rBtn.classList.remove('border-red-600', 'bg-red-50', 'dark:bg-red-950', 'border-rose-500');
+          }, 400);
+        }
+
+        selectedLeft = null;
+        selectedRight = null;
+      }
+    }
+
+    // ==========================================
+    // 6. INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabCards('all');
+      renderSpellingCards();
+      initQuiz();
+      renderDebugger();
+      initMatcher();
+    });
+  </script>
+</body>
+</html>
